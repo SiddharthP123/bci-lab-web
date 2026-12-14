@@ -67,4 +67,5 @@ Also:
 
 Newest first. One entry per session: date, milestone, what was done, what's next.
 
-- **2026-12-14 · M0** — Wrote CLAUDE.md from the brief. Started M0 on branch `m0-guardrails`.
+- **2026-12-14 · M0** — Wrote CLAUDE.md from the brief. On `m0-guardrails`: Node 26.15.0 + pnpm 12.29.0 pinned (pnpm `minimumReleaseAge` 1 day); Next.js 16.5 + strict TS; ESLint (no-danger, Math.random ban, regexp, jsx-a11y strict) + Prettier; Vitest; Playwright + axe; nonce CSP in `proxy.ts` + security headers (all pages render per request, Cache Components off); CI, gitleaks, CodeQL, Renovate config, THIRD_PARTY.md. Repo made public (free-plan branch protection/CodeQL), commit emails rewritten to GitHub noreply, `main` protected (PR + 3 required checks, admins included). M0 PR opened.
+  - **Next:** Vercel project + preview protection, install Renovate app, securityheaders.com A on the preview, then user review and merge. Trusted Types deferred to first client code; COEP to M4 if `SharedArrayBuffer` is used; CODEOWNERS for security files in M5.
