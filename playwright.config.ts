@@ -16,8 +16,11 @@ export default defineConfig({
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   // Test the production build, not the dev server: headers, CSP and
   // rendering must match what Vercel serves.
+  // In CI the workflow has already built the app, so only start it.
   webServer: {
-    command: `pnpm build && pnpm start --port ${PORT}`,
+    command: process.env.CI
+      ? `pnpm start --port ${PORT}`
+      : `pnpm build && pnpm start --port ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
