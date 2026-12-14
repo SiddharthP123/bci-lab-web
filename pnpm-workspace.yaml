@@ -1,0 +1,7 @@
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+
+# Supply-chain guard: don't install package versions published less than
+# 1 day ago (minutes). Don't add exclusions without review.
+minimumReleaseAge: 1440
