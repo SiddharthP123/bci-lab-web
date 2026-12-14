@@ -24,9 +24,10 @@ export const config = {
   matcher: [
     // Every page, except API routes, built assets and the favicon (they get
     // the static security headers from next.config.ts instead), and except
-    // link prefetches.
+    // link prefetches. Each exclusion is a whole path segment or exact file,
+    // so look-alike pages (/api-docs, /apiary) still get a CSP.
     {
-      source: "/((?!api|_next/static|_next/image|favicon.ico).*)",
+      source: "/((?!api/|_next/static/|_next/image$|favicon\\.ico$).*)",
       missing: [
         { type: "header", key: "next-router-prefetch" },
         { type: "header", key: "purpose", value: "prefetch" },

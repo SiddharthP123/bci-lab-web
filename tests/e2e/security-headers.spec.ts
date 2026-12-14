@@ -106,3 +106,17 @@ test("CSP blocks a script injected into the page markup", async ({ page }) => {
   expect(ran).toBe(false);
   expect(violations.length).toBeGreaterThan(0);
 });
+
+// The proxy skips only real API routes and built assets. A page whose path
+// merely starts with the same letters (e.g. /api-docs) must still get a CSP.
+for (const path of [
+  "/api-docs",
+  "/apiary",
+  "/_next/staticky",
+  "/favicon.ico-page",
+]) {
+  test(`look-alike path ${path} still gets a CSP`, async ({ request }) => {
+    const res = await request.get(path);
+    expect(res.headers()["content-security-policy"] ?? "").toContain("'nonce-");
+  });
+}
