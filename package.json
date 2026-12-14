@@ -31,7 +31,7 @@
     "eslint-plugin-jsx-a11y": "6.10.2",
     "eslint-plugin-regexp": "3.3.3",
     "prettier": "3.10.2",
-    "typescript": "^5",
+    "typescript": "^7.0.0",
     "vitest": "5.1.2"
   },
   "packageManager": "pnpm@12.29.0",
