@@ -2,6 +2,8 @@
 
 Full build brief: `docs/brief.md`. This file is the short version Claude Code must follow. If the two disagree, ask.
 
+Next.js 16 conventions differ from older versions: read `AGENTS.md` and the guides in `node_modules/next/dist/docs/` before writing Next.js code.
+
 ## Project
 
 A website for a 3-person student BCI (brain–computer interface) project, in two halves:
