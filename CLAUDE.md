@@ -34,7 +34,7 @@ The core design decision: **recordings never leave the user's device.** The serv
 
 Also:
 
-- Secrets only in Vercel/Supabase environment settings. `.env*` is git-ignored. Only the Supabase *publishable* key may reach the browser; never use the service-role key in frontend code.
+- Secrets only in Vercel/Supabase environment settings. `.env*` is git-ignored. Only the Supabase _publishable_ key may reach the browser; never use the service-role key in frontend code.
 - No regexes on untrusted input in server code; parsers split strings and enforce line limits.
 - No third-party tracking, ad, social or embed scripts. Every new dependency gets a line in `THIRD_PARTY.md`.
 - Strict CSP with nonces; `Permissions-Policy` allows only `serial=(self)`.
@@ -44,24 +44,24 @@ Also:
 ## Workflow
 
 - **One milestone per pull request**, on its own branch (`m0-guardrails`, `m1-design-system`, …). **Never push to `main`.**
-- Explain *why* before each step; leave commands for the user to run and check.
+- Explain _why_ before each step; leave commands for the user to run and check.
 - Stop at the end of each milestone for the user's review.
 - Changes to auth, middleware, security headers or RLS need a second teammate's review.
 - Update the progress log below at the end of each working session.
 
 ## Milestones
 
-| # | Milestone | Done when |
-| --- | --- | --- |
-| M0 | Repo and guardrails: Next.js + TS strict, pnpm, ESLint/Prettier, Vitest, Playwright, CI, gitleaks, CodeQL, Renovate, security headers + CSP, branch protection, Vercel project with preview protection | An empty page deploys from a PR with all checks green, and securityheaders.com gives it an A |
-| M1 | Design system: tokens (type, colour, both themes, channel palette), layout, components, chart frame with summary + "show data", reduced-motion and focus styles | Component gallery passes axe with zero violations and works by keyboard alone |
-| M2 | DSP core + file analysis in a worker: CSV/JSON importer with `format_version`, notch/band-pass, Welch PSD, band power, alpha ratio with per-block stats, EMG RMS; golden tests against `analyse_session.py` | Real V1 CSV gives the same alpha ratio as the Python script, within 1% |
-| M3 | Analyse, Decode, Compare pages; IndexedDB library; figure export and publish bundle | Import 3 sessions, train an alpha decoder with block-wise CV, compare sessions in one table |
-| M4 | Web Serial live: connect state machine, parser worker, ring buffer, live plots, signal-quality lights, protocol runner, recording to IndexedDB, reconnect with backoff | 10-min recording at 500 Hz × 2 ch: 0 lost samples, < 100 ms latency, survives unplug/replug |
-| M5 | Auth and lab gate: Supabase sign-in, allowlist of 3, middleware check on /lab, RLS on `profiles`, cross-user read tests | A signed-out request to /lab is redirected by the server |
-| M6 | Documentary: home scroll story, How it works, playgrounds, build log (MDX), results, team page | A first-time visitor can follow the V1 story on desktop and phone, reduced motion on and off |
-| M7 | Legal and accessibility pass: privacy, terms, cookies, refund line, accessibility statement, credits, security.txt; manual keyboard + NVDA test; Lighthouse targets | Every Legal and Security table item is ticked with a link to where it's done |
-| M8 | Launch and operate: domain, alerts, runbook, postmortem template, restore drill, v1.0.0 | Restore from a clean clone + Supabase backup works, and an alert reaches a phone |
+| #   | Milestone                                                                                                                                                                                                   | Done when                                                                                    |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| M0  | Repo and guardrails: Next.js + TS strict, pnpm, ESLint/Prettier, Vitest, Playwright, CI, gitleaks, CodeQL, Renovate, security headers + CSP, branch protection, Vercel project with preview protection      | An empty page deploys from a PR with all checks green, and securityheaders.com gives it an A |
+| M1  | Design system: tokens (type, colour, both themes, channel palette), layout, components, chart frame with summary + "show data", reduced-motion and focus styles                                             | Component gallery passes axe with zero violations and works by keyboard alone                |
+| M2  | DSP core + file analysis in a worker: CSV/JSON importer with `format_version`, notch/band-pass, Welch PSD, band power, alpha ratio with per-block stats, EMG RMS; golden tests against `analyse_session.py` | Real V1 CSV gives the same alpha ratio as the Python script, within 1%                       |
+| M3  | Analyse, Decode, Compare pages; IndexedDB library; figure export and publish bundle                                                                                                                         | Import 3 sessions, train an alpha decoder with block-wise CV, compare sessions in one table  |
+| M4  | Web Serial live: connect state machine, parser worker, ring buffer, live plots, signal-quality lights, protocol runner, recording to IndexedDB, reconnect with backoff                                      | 10-min recording at 500 Hz × 2 ch: 0 lost samples, < 100 ms latency, survives unplug/replug  |
+| M5  | Auth and lab gate: Supabase sign-in, allowlist of 3, middleware check on /lab, RLS on `profiles`, cross-user read tests                                                                                     | A signed-out request to /lab is redirected by the server                                     |
+| M6  | Documentary: home scroll story, How it works, playgrounds, build log (MDX), results, team page                                                                                                              | A first-time visitor can follow the V1 story on desktop and phone, reduced motion on and off |
+| M7  | Legal and accessibility pass: privacy, terms, cookies, refund line, accessibility statement, credits, security.txt; manual keyboard + NVDA test; Lighthouse targets                                         | Every Legal and Security table item is ticked with a link to where it's done                 |
+| M8  | Launch and operate: domain, alerts, runbook, postmortem template, restore drill, v1.0.0                                                                                                                     | Restore from a clean clone + Supabase backup works, and an alert reaches a phone             |
 
 ## Progress log
 

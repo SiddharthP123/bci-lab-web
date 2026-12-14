@@ -1,0 +1,6 @@
+.next
+out
+build
+coverage
+pnpm-lock.yaml
+docs/brief.md

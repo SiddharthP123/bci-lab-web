@@ -3,7 +3,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "BCI Lab",
-  description: "A student brain–computer interface project: build log, results and lab tools.",
+  description:
+    "A student brain–computer interface project: build log, results and lab tools.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
