@@ -4,3 +4,6 @@ build
 coverage
 pnpm-lock.yaml
 docs/brief.md
+test-results
+playwright-report
+blob-report
